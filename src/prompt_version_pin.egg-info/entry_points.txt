@@ -1,0 +1,2 @@
+[console_scripts]
+prompt-version-pin = prompt_version_pin.__main__:main
