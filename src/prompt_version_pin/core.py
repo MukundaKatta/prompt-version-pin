@@ -31,8 +31,15 @@ class PromptPin:
     length: int
 
     def save(self, path: str | Path) -> None:
-        """Write the pin to a JSON file. Parent dir must exist."""
+        """Write the pin to a JSON file.
+
+        Any missing parent directories are created automatically, so
+        ``pin.save("pins/agent.json")`` works even when ``pins/`` does not
+        yet exist.
+        """
         p = Path(path)
+        if p.parent != Path(""):
+            p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(asdict(self), indent=2), encoding="utf-8")
 
     @classmethod
