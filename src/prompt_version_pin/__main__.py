@@ -48,7 +48,10 @@ def main(argv: list[str] | None = None) -> None:
         out = json.dumps(asdict(pin), indent=2)
         if args.output:
             from pathlib import Path
-            Path(args.output).write_text(out, encoding="utf-8")
+            out_path = Path(args.output)
+            if out_path.parent != Path(""):
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(out, encoding="utf-8")
             print(f"Pin written to {args.output}")
             print(f"  label: {pin.label}")
             print(f"  hash:  {pin.hash}")

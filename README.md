@@ -111,7 +111,7 @@ class PromptPin:
     pinned_at: str   # ISO 8601 UTC
     length: int      # character count of original content
 
-    def save(self, path) -> None: ...
+    def save(self, path) -> None: ...   # creates missing parent dirs
     @classmethod
     def load(cls, path) -> "PromptPin": ...
 ```
@@ -131,6 +131,18 @@ class VerifyResult:
 ### `PromptVersionError`
 
 Raised by `PromptPin.load()` for missing files, invalid JSON, or missing fields.
+
+## Development
+
+The library and its test suite use only the Python standard library — there are
+no runtime or test dependencies to install. Run the tests with:
+
+```bash
+python -m unittest discover -s tests
+```
+
+CI runs this same command against Python 3.10–3.13 (see
+`.github/workflows/ci.yml`).
 
 ## License
 
